@@ -28,6 +28,33 @@
   ],
   "main": "./out/extension.js",
   "contributes": {
+    "configuration": {
+      "title": "ChromaBar",
+      "properties": {
+        "chromabar.customColors": {
+          "type": "array",
+          "description": "Custom colors to add to the selection list",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "The name of the color to display in the picker"
+              },
+              "value": {
+                "type": "string",
+                "description": "The hex color code (e.g. #FF0000)"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ]
+          },
+          "default": []
+        }
+      }
+    },
     "commands": [
       {
         "command": "chromabar.selectColor",
